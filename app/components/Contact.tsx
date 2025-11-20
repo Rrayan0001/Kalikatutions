@@ -25,8 +25,8 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="min-h-screen bg-white">
-      <div className="grid grid-cols-1 lg:grid-cols-2 min-h-screen lg:h-screen">
+    <section id="contact" className="min-h-screen lg:h-screen bg-white">
+      <div className="grid grid-cols-1 lg:grid-cols-2 h-full">
         {/* Left - Image */}
         <div className="relative h-[300px] sm:h-[400px] lg:h-full w-full">
           <ParallaxImage
@@ -36,7 +36,7 @@ export default function Contact() {
         </div>
 
         {/* Right - Contact Form */}
-        <div className="flex flex-col justify-center px-6 sm:px-8 lg:px-12 xl:px-20 2xl:px-32 py-12 sm:py-16 lg:py-20">
+        <div className="flex flex-col justify-center px-6 sm:px-8 lg:px-12 xl:px-20 2xl:px-32 py-12 sm:py-16 lg:py-20 min-h-[300px] sm:min-h-[400px] lg:min-h-full">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-serif font-normal mb-4 sm:mb-6 leading-tight">
             Contact Us
           </h2>
