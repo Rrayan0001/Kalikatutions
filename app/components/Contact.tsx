@@ -1,7 +1,7 @@
 'use client';
 
-import Image from 'next/image';
 import { useState } from 'react';
+import ParallaxImage from './ParallaxImage';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -26,15 +26,12 @@ export default function Contact() {
 
   return (
     <section id="contact" className="min-h-screen bg-white">
-      <div className="grid grid-cols-1 lg:grid-cols-2 min-h-screen">
+      <div className="grid grid-cols-1 lg:grid-cols-2 min-h-screen lg:h-screen">
         {/* Left - Image */}
         <div className="relative h-[300px] sm:h-[400px] lg:h-full w-full">
-          <Image
+          <ParallaxImage
             src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=1200&q=80"
             alt="Teacher teaching students in classroom"
-            fill
-            className="object-cover"
-            unoptimized
           />
         </div>
 

@@ -1,18 +1,15 @@
-import Image from 'next/image';
+import ParallaxImage from './ParallaxImage';
 
 export default function Hero() {
   return (
-    <section id="home" className="min-h-screen lg:h-screen flex items-stretch pt-20">
-      <div className="w-full h-full flex flex-col lg:flex-row">
+    <section id="home" className="min-h-screen lg:h-screen flex items-stretch">
+      <div className="w-full h-full flex flex-col lg:flex-row pt-20">
         {/* Left side - Image (Full height, no padding) */}
         <div className="relative w-full lg:w-1/2 h-[50vh] lg:h-full bg-[#9DB5A5]">
-          <Image
+          <ParallaxImage
             src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=1200&q=80"
             alt="Indian teacher teaching student"
-            fill
-            className="object-cover"
             priority
-            unoptimized
           />
         </div>
 
@@ -24,12 +21,9 @@ export default function Hero() {
             </h1>
             
             <div className="w-28 h-28 sm:w-32 sm:h-32 lg:w-40 lg:h-40 relative overflow-hidden">
-              <Image
+              <ParallaxImage
                 src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&q=80"
                 alt="Indian classroom environment"
-                fill
-                className="object-cover"
-                unoptimized
               />
             </div>
 

@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import ParallaxImage from './ParallaxImage';
 
 export default function ImageSection() {
   return (
@@ -22,12 +22,9 @@ export default function ImageSection() {
         </div>
 
         <div className="relative h-[300px] sm:h-[350px] lg:h-full w-full">
-          <Image
+          <ParallaxImage
             src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1200&q=80"
             alt="Teacher and student learning interactively"
-            fill
-            className="object-cover"
-            unoptimized
           />
         </div>
       </div>
@@ -44,12 +41,9 @@ export default function ImageSection() {
         </div>
 
         <div className="relative h-[300px] sm:h-[350px] lg:h-full w-full">
-          <Image
+          <ParallaxImage
             src="https://images.unsplash.com/photo-1516534775068-ba3e7458af70?w=1200&q=80"
             alt="Student learning with technology"
-            fill
-            className="object-cover"
-            unoptimized
           />
         </div>
       </div>
@@ -66,12 +60,9 @@ export default function ImageSection() {
         </div>
 
         <div className="relative h-[300px] sm:h-[350px] lg:h-full w-full">
-          <Image
+          <ParallaxImage
             src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&q=80"
             alt="Students tracking progress"
-            fill
-            className="object-cover"
-            unoptimized
           />
         </div>
       </div>

@@ -6,11 +6,13 @@ import MeetOurTeam from '../components/MeetOurTeam';
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen">
       <Navbar />
-      <AboutHero />
-      <OurVision />
-      <MeetOurTeam />
+      <div className="flex flex-col">
+        <AboutHero />
+        <OurVision />
+        <MeetOurTeam />
+      </div>
       <Footer />
     </main>
   );
