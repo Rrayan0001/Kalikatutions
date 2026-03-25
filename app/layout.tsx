@@ -23,10 +23,10 @@ export const metadata: Metadata = {
   description: "Kalika Tuition helps students move from study stress to confidence with personal attention, focused learning, concept clarity, and a 100% scholarship opportunity.",
   icons: {
     icon: [
-      { url: "/Logo.png", type: "image/png" },
+      { url: "/favicon-k.png", type: "image/png" },
     ],
-    shortcut: "/Logo.png",
-    apple: "/Logo.png",
+    shortcut: "/favicon-k.png",
+    apple: "/favicon-k.png",
   },
 };
 
