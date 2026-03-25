@@ -4,7 +4,7 @@ import ServicesHero from '../components/ServicesHero';
 
 export default function ServicesPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="page-shell min-h-[100svh] bg-white">
       <Navbar />
       <ServicesHero />
       <Footer />

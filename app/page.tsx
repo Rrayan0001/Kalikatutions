@@ -5,10 +5,12 @@ import ImageSection from './components/ImageSection';
 import Testimonials from './components/Testimonials';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import WelcomeAnimation from './components/WelcomeAnimation';
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="page-shell min-h-[100svh] bg-white">
+      <WelcomeAnimation />
       <Navbar />
       <Hero />
       <About />

@@ -1,71 +1,59 @@
 import ParallaxImage from './ParallaxImage';
+import RevealOnScroll from './RevealOnScroll';
+import { solutions } from '../content';
 
 export default function ImageSection() {
   return (
     <section className="bg-white">
-      {/* Heading Section */}
-      <div className="py-12 lg:py-16 xl:py-20 px-6 sm:px-12 lg:px-20 xl:px-32">
-        <h2 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-serif font-normal leading-tight">
-          OUR OFFERED<br />SERVICES
+      <RevealOnScroll className="py-12 sm:py-14 lg:py-18 xl:py-20 px-4 sm:px-12 lg:px-20 xl:px-32">
+        <p className="text-xs sm:text-sm uppercase tracking-[0.3em] text-[#86663A] mb-4">
+          The Kalika Experience
+        </p>
+        <h2 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-serif font-normal leading-tight text-[#17120B]">
+          THE RIGHT SUPPORT
+          <br />
+          CHANGES EVERYTHING
         </h2>
-      </div>
+      </RevealOnScroll>
 
-      {/* Interactive Service */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[40vh] lg:min-h-[50vh]">
-        <div className="flex flex-col justify-center px-6 sm:px-12 lg:px-20 xl:px-32 py-8 lg:py-12">
-          <div className="space-y-4 lg:space-y-6">
-            <h3 className="text-lg sm:text-xl lg:text-2xl font-normal">Interactive</h3>
-            <p className="text-gray-700 text-sm sm:text-base lg:text-lg leading-relaxed max-w-md">
-              Engage in interactive lesson plans and activities to enhance learning experiences and foster creativity.
-            </p>
-          </div>
-        </div>
+      {solutions.map((solution, index) => (
+        <div
+          key={solution.title}
+          className="grid grid-cols-1 lg:grid-cols-2 min-h-[46vh] lg:min-h-[56vh]"
+        >
+          <RevealOnScroll
+            direction={index % 2 === 0 ? 'left' : 'right'}
+          className={`flex flex-col justify-center px-4 sm:px-12 lg:px-20 xl:px-32 py-9 sm:py-10 lg:py-14 ${
+              index % 2 === 0 ? 'bg-[#FAF6EE]' : 'bg-[#17120B] text-white lg:order-2'
+            }`}
+          >
+            <div className="space-y-4 lg:space-y-6 max-w-xl">
+              <p className={`text-sm uppercase tracking-[0.25em] ${index % 2 === 0 ? 'text-[#86663A]' : 'text-[#E7C98A]'}`}>
+                {solution.eyebrow}
+              </p>
+              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal">
+                {solution.title}
+              </h3>
+              <p className={`${index % 2 === 0 ? 'text-gray-700' : 'text-white/80'} text-sm sm:text-base lg:text-lg leading-relaxed max-w-md`}>
+                {solution.description}
+              </p>
+            </div>
+          </RevealOnScroll>
 
-        <div className="relative h-[300px] sm:h-[350px] lg:h-full w-full">
-          <ParallaxImage
-            src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1200&q=80"
-            alt="Teacher and student learning interactively"
-          />
+          <RevealOnScroll
+            direction={index % 2 === 0 ? 'right' : 'left'}
+            className={`relative h-[300px] sm:h-[350px] lg:h-full w-full ${index % 2 === 0 ? '' : 'lg:order-1'}`}
+          >
+            <div className="animated-panel h-full w-full overflow-hidden">
+              <ParallaxImage
+                src={solution.image}
+                alt={solution.alt}
+                className={`${solution.imageClassName} transition-transform duration-700 ease-out hover:scale-[1.05]`}
+              />
+            </div>
+          </RevealOnScroll>
         </div>
-      </div>
-
-      {/* Communication Service */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[40vh] lg:min-h-[50vh]">
-        <div className="flex flex-col justify-center px-6 sm:px-12 lg:px-20 xl:px-32 py-8 lg:py-12">
-          <div className="space-y-4 lg:space-y-6">
-            <h3 className="text-lg sm:text-xl lg:text-2xl font-normal">Communication</h3>
-            <p className="text-gray-700 text-sm sm:text-base lg:text-lg leading-relaxed max-w-md">
-              Utilize video conferencing tools to connect educators, students, and parents in real-time interactions.
-            </p>
-          </div>
-        </div>
-
-        <div className="relative h-[300px] sm:h-[350px] lg:h-full w-full">
-          <ParallaxImage
-            src="https://images.unsplash.com/photo-1516534775068-ba3e7458af70?w=1200&q=80"
-            alt="Student learning with technology"
-          />
-        </div>
-      </div>
-
-      {/* Tracking Service */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[40vh] lg:min-h-[50vh]">
-        <div className="flex flex-col justify-center px-6 sm:px-12 lg:px-20 xl:px-32 py-8 lg:py-12">
-          <div className="space-y-4 lg:space-y-6">
-            <h3 className="text-lg sm:text-xl lg:text-2xl font-normal">Tracking</h3>
-            <p className="text-gray-700 text-sm sm:text-base lg:text-lg leading-relaxed max-w-md">
-              Efficiently manage assignments and track progress with advanced trackers, ensuring a smooth learning process.
-            </p>
-          </div>
-        </div>
-
-        <div className="relative h-[300px] sm:h-[350px] lg:h-full w-full">
-          <ParallaxImage
-            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1200&q=80"
-            alt="Students tracking progress"
-          />
-        </div>
-      </div>
+      ))}
     </section>
   );
 }
