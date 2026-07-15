@@ -27,8 +27,8 @@ export default function Testimonials() {
         </RevealOnScroll>
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-          <RevealOnScroll direction="left" className="lg:col-span-7">
-            <article className="animated-panel relative h-full lg:min-h-[560px] rounded-[2rem] overflow-hidden border border-[#E7C98A]/25 bg-[linear-gradient(160deg,_rgba(255,255,255,0.08),_rgba(255,255,255,0.03))]">
+          <RevealOnScroll direction="left" className="lg:col-span-7 h-full flex flex-col">
+            <article className="animated-panel relative h-full flex-grow lg:min-h-[560px] rounded-[2rem] overflow-hidden border border-[#E7C98A]/25 bg-[linear-gradient(160deg,_rgba(255,255,255,0.08),_rgba(255,255,255,0.03))]">
               <div className="relative h-[320px] sm:h-[440px]">
                 <ParallaxImage
                   src={scholarshipHighlights[0].image!}
@@ -58,7 +58,7 @@ export default function Testimonials() {
                 <div className="mt-7 flex flex-wrap items-center gap-3">
                   <a
                     href={scholarshipInquiryHref}
-                    className="animated-button inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-[#E7C98A] bg-[#E7C98A] px-6 py-3 text-sm font-medium uppercase tracking-[0.16em] text-[#17120B] hover:bg-[#f1d8a7]"
+                    className="animated-button animated-button-solid-gold inline-flex w-full sm:w-auto items-center justify-center rounded-full border border-[#E7C98A] bg-[#E7C98A] px-6 py-3 text-sm font-medium uppercase tracking-[0.16em] text-[#17120B]"
                   >
                     Apply For Scholarship
                   </a>

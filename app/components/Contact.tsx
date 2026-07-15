@@ -13,7 +13,7 @@ import {
 } from '../content';
 
 export default function Contact() {
-  const [contactImageSrc, setContactImageSrc] = useState('/contact.JPG');
+  const [contactImageSrc, setContactImageSrc] = useState('/images/contact.jpg');
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
@@ -22,8 +22,55 @@ export default function Contact() {
     message: '',
   });
 
+  const [errors, setErrors] = useState({
+    firstName: '',
+    lastName: '',
+    email: '',
+    phone: '',
+  });
+
+  const validateForm = () => {
+    const newErrors = {
+      firstName: '',
+      lastName: '',
+      email: '',
+      phone: '',
+    };
+    let isValid = true;
+
+    if (!formData.firstName.trim()) {
+      newErrors.firstName = 'First name is required';
+      isValid = false;
+    }
+    if (!formData.lastName.trim()) {
+      newErrors.lastName = 'Last name is required';
+      isValid = false;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!formData.email.trim()) {
+      newErrors.email = 'Email is required';
+      isValid = false;
+    } else if (!emailRegex.test(formData.email)) {
+      newErrors.email = 'Invalid email address';
+      isValid = false;
+    }
+
+    if (formData.phone.trim()) {
+      const cleaned = formData.phone.replace(/\D/g, '');
+      if (cleaned.length !== 10) {
+        newErrors.phone = 'Phone number must be exactly 10 digits';
+        isValid = false;
+      }
+    }
+
+    setErrors(newErrors);
+    return isValid;
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!validateForm()) return;
 
     const enquiryLines = [
       'Hello Kalika Tuition Team,',
@@ -48,6 +95,13 @@ export default function Contact() {
       ...formData,
       [e.target.name]: e.target.value,
     });
+    // Clear error dynamically when typing
+    if (errors[e.target.name as keyof typeof errors]) {
+      setErrors({
+        ...errors,
+        [e.target.name]: '',
+      });
+    }
   };
 
   const addressLines = [
@@ -65,7 +119,7 @@ export default function Contact() {
             src={contactImageSrc}
             alt="Confident student with books while parent and tutor discuss progress"
             className="object-cover object-[54%_35%] sm:object-center"
-            onError={() => setContactImageSrc('/WhatsApp Image 2026-03-24 at 12.41.53 PM.jpeg')}
+            onError={() => setContactImageSrc('/images/student-achievement.jpeg')}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/35 to-black/20" />
 
@@ -82,8 +136,8 @@ export default function Contact() {
             </RevealOnScroll>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl">
-              <RevealOnScroll delayMs={80} direction="scale">
-              <div className="animated-card rounded-[1.75rem] bg-white/5 border border-white/10 p-5">
+              <RevealOnScroll delayMs={80} direction="scale" className="h-full">
+              <div className="animated-card rounded-[1.75rem] bg-white/5 border border-white/10 p-5 h-full flex flex-col justify-start">
                 <p className="text-sm uppercase tracking-[0.2em] text-[#E7C98A]">
                   Parent Call
                 </p>
@@ -95,8 +149,8 @@ export default function Contact() {
                 </a>
               </div>
               </RevealOnScroll>
-              <RevealOnScroll delayMs={150} direction="scale">
-              <div className="animated-card rounded-[1.75rem] bg-white/5 border border-white/10 p-5">
+              <RevealOnScroll delayMs={150} direction="scale" className="h-full">
+              <div className="animated-card rounded-[1.75rem] bg-white/5 border border-white/10 p-5 h-full flex flex-col justify-start">
                 <p className="text-sm uppercase tracking-[0.2em] text-[#E7C98A]">
                   WhatsApp
                 </p>
@@ -182,7 +236,7 @@ export default function Contact() {
           </RevealOnScroll>
 
           <RevealOnScroll delayMs={120} direction="up">
-          <form onSubmit={handleSubmit} className="space-y-6 sm:space-y-8">
+          <form onSubmit={handleSubmit} noValidate className="space-y-6 sm:space-y-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
               <div>
                 <label htmlFor="firstName" className="block text-sm mb-2">
@@ -192,11 +246,13 @@ export default function Contact() {
                   type="text"
                   id="firstName"
                   name="firstName"
-                  required
                   value={formData.firstName}
                   onChange={handleChange}
-                  className="w-full border-b border-gray-300 py-2 focus:border-black focus:outline-none transition-colors"
+                  className={`w-full border-b py-2 focus:outline-none transition-colors ${
+                    errors.firstName ? 'border-red-400 focus:border-red-500' : 'border-gray-300 focus:border-black'
+                  }`}
                 />
+                {errors.firstName && <p className="text-red-500 text-xs mt-1">{errors.firstName}</p>}
               </div>
               <div>
                 <label htmlFor="lastName" className="block text-sm mb-2">
@@ -206,11 +262,13 @@ export default function Contact() {
                   type="text"
                   id="lastName"
                   name="lastName"
-                  required
                   value={formData.lastName}
                   onChange={handleChange}
-                  className="w-full border-b border-gray-300 py-2 focus:border-black focus:outline-none transition-colors"
+                  className={`w-full border-b py-2 focus:outline-none transition-colors ${
+                    errors.lastName ? 'border-red-400 focus:border-red-500' : 'border-gray-300 focus:border-black'
+                  }`}
                 />
+                {errors.lastName && <p className="text-red-500 text-xs mt-1">{errors.lastName}</p>}
               </div>
             </div>
 
@@ -222,11 +280,13 @@ export default function Contact() {
                 type="email"
                 id="email"
                 name="email"
-                required
                 value={formData.email}
                 onChange={handleChange}
-                className="w-full border-b border-gray-300 py-2 focus:border-black focus:outline-none transition-colors"
+                className={`w-full border-b py-2 focus:outline-none transition-colors ${
+                  errors.email ? 'border-red-400 focus:border-red-500' : 'border-gray-300 focus:border-black'
+                }`}
               />
+              {errors.email && <p className="text-red-500 text-xs mt-1">{errors.email}</p>}
             </div>
 
             <div>
@@ -239,8 +299,11 @@ export default function Contact() {
                 name="phone"
                 value={formData.phone}
                 onChange={handleChange}
-                className="w-full border-b border-gray-300 py-2 focus:border-black focus:outline-none transition-colors"
+                className={`w-full border-b py-2 focus:outline-none transition-colors ${
+                  errors.phone ? 'border-red-400 focus:border-red-500' : 'border-gray-300 focus:border-black'
+                }`}
               />
+              {errors.phone && <p className="text-red-500 text-xs mt-1">{errors.phone}</p>}
             </div>
 
             <div>

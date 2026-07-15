@@ -11,7 +11,7 @@ export default function Hero() {
         <RevealOnScroll direction="left" className="w-full lg:w-[44%]">
           <div className="hero-media mesh-glow relative w-full h-[34svh] min-h-[240px] sm:h-[42vh] lg:h-full bg-[#D9CBB7]">
             <ParallaxImage
-              src="/WhatsApp Image 2026-03-24 at 12.31.01 PM.jpeg"
+              src="/images/student-stress.jpeg"
               alt="Student facing study stress at home"
               priority
               className="object-cover object-[46%_42%] sm:object-[28%_50%] transition-transform duration-700 ease-out hover:scale-[1.04]"

@@ -19,7 +19,7 @@ export default function OurVision() {
             </h3>
 
             <p className="text-gray-800 text-sm sm:text-base lg:text-lg leading-relaxed">
-              The mission on this site is no longer generic. It now centers on reducing study stress, rebuilding student confidence, giving parents reassurance, and making excellent guidance feel accessible through a premium scholarship offer.
+              Our mission centers on reducing study stress, rebuilding student confidence, giving parents reassurance, and making excellent academic guidance accessible to every motivated learner through our premium scholarship program.
             </p>
           </RevealOnScroll>
         </div>

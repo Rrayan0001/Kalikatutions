@@ -3,10 +3,22 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
+import { usePathname } from 'next/navigation';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [logoError, setLogoError] = useState(false);
+  const pathname = usePathname();
+
+  const handleContactClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (pathname === '/') {
+      e.preventDefault();
+      const element = document.getElementById('contact');
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
 
   return (
     <nav className="sticky top-0 bg-white/95 backdrop-blur-xl z-50 border-b border-gray-100 transition-all duration-500">
@@ -16,7 +28,7 @@ export default function Navbar() {
             <span className="text-lg sm:text-xl font-light tracking-wide">Kalika Tuition</span>
           ) : (
             <Image
-              src="/logo_final.png"
+              src="/logos/logo_final.png"
               alt="Kalika After School Preparation"
               width={560}
               height={96}
@@ -45,7 +57,16 @@ export default function Navbar() {
             </Link>
           </li>
           <li>
-            <Link href="/#contact" className="nav-link text-gray-700 hover:text-black transition-colors">
+            <Link href="/events" className="nav-link text-gray-700 hover:text-black transition-colors">
+              Events
+            </Link>
+          </li>
+          <li>
+            <Link 
+              href="/#contact" 
+              onClick={handleContactClick}
+              className="nav-link text-gray-700 hover:text-black transition-colors"
+            >
               Contact
             </Link>
           </li>
@@ -98,9 +119,21 @@ export default function Navbar() {
             </li>
             <li>
               <Link 
-                href="/#contact" 
+                href="/events" 
                 className="block px-6 py-3.5 text-base text-gray-700 hover:bg-gray-50 transition-colors"
                 onClick={() => setIsOpen(false)}
+              >
+                Events
+              </Link>
+            </li>
+            <li>
+              <Link 
+                href="/#contact" 
+                onClick={(e) => {
+                  setIsOpen(false);
+                  handleContactClick(e);
+                }}
+                className="block px-6 py-3.5 text-base text-gray-700 hover:bg-gray-50 transition-colors"
               >
                 Contact
               </Link>

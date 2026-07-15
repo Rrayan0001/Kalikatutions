@@ -30,7 +30,7 @@ export default function MeetOurTeam() {
             </h2>
 
             <p className="text-gray-800 text-sm sm:text-base lg:text-lg leading-relaxed">
-              Since no real staff profiles were provided yet, this section now highlights the three strongest reasons families are likely to respond to Kalika Tuition.
+              At Kalika, our program is built on understanding every child&apos;s unique pace. We focus on transforming academic anxiety into active participation and real academic confidence, making quality learning support highly personal and accessible.
             </p>
           </RevealOnScroll>
         </div>

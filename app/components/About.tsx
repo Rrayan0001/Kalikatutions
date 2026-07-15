@@ -19,9 +19,9 @@ export default function About() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {painPoints.map((item, index) => (
-            <RevealOnScroll key={item.title} delayMs={index * 90} direction="up">
+            <RevealOnScroll key={item.title} delayMs={index * 90} direction="up" className="h-full">
               <article
-                className={`animated-card rounded-[2rem] p-6 sm:p-8 ${
+                className={`animated-card rounded-[2rem] p-6 sm:p-8 h-full flex flex-col ${
                   index === 0 ? 'bg-[#17120B] text-white' : 'bg-white text-[#17120B]'
                 } shadow-sm`}
               >

@@ -88,7 +88,6 @@ html {
 
 .animated-card,
 .animated-panel,
-.animated-button,
 .nav-link {
   transition:
     transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -110,9 +109,94 @@ html {
   box-shadow: 0 18px 42px rgba(23, 18, 11, 0.12);
 }
 
+.animated-button {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  background-color: transparent;
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms ease,
+    color 400ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.animated-button::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background-color: #17120B; /* Default black fill */
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 450ms cubic-bezier(0.22, 1, 0.36, 1), height 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+.animated-button:hover::before {
+  width: 320%;
+  height: 320%;
+}
+
 .animated-button:hover {
   transform: translateY(-3px) scale(1.015);
   box-shadow: 0 16px 34px rgba(23, 18, 11, 0.16);
+  color: #ffffff !important;
+  background-color: transparent !important;
+}
+
+/* Gold outline center fill */
+.animated-button-gold::before {
+  background-color: #E7C98A;
+}
+
+.animated-button-gold:hover {
+  color: #17120B !important;
+  border-color: #E7C98A !important;
+}
+
+/* White outline center fill */
+.animated-button-white::before {
+  background-color: #ffffff;
+}
+
+.animated-button-white:hover {
+  color: #17120B !important;
+  border-color: #ffffff !important;
+}
+
+/* Solid dark center fill */
+.animated-button-dark {
+  background-color: #17120B !important;
+  color: #ffffff !important;
+  border-color: #17120B !important;
+}
+
+.animated-button-dark::before {
+  background-color: #FAF8F5;
+}
+
+.animated-button-dark:hover {
+  color: #17120B !important;
+  border-color: #FAF8F5 !important;
+}
+
+/* Solid gold center fill */
+.animated-button-solid-gold {
+  background-color: #E7C98A !important;
+  color: #17120B !important;
+  border-color: #E7C98A !important;
+}
+
+.animated-button-solid-gold::before {
+  background-color: #17120B;
+}
+
+.animated-button-solid-gold:hover {
+  color: #ffffff !important;
+  border-color: #17120B !important;
 }
 
 .nav-link:hover {
